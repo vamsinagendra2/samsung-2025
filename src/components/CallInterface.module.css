@@ -1,0 +1,329 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0);
+    z-index: 40;
+    transition: background-color 0.3s ease;
+  }
+  
+  .backdropOpen {
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+  
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .modalOpen {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 24rem;
+    margin: 0 auto;
+  }
+  
+  .callCard {
+    background-color: #000;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .backgroundGradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #374151 0%, #000 100%);
+    opacity: 0.5;
+  }
+  
+  .content {
+    position: relative;
+    z-index: 10;
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .encryptedBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  
+  .encryptedDot {
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: #9ca3af;
+    border-radius: 50%;
+    margin: 0 0.5rem;
+  }
+  
+  .encryptedText {
+    color: #d1d5db;
+    font-size: 0.875rem;
+  }
+  
+  .contactName {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    margin: 0;
+  }
+  
+  .duration {
+    color: #9ca3af;
+    font-size: 1.125rem;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    margin: 0;
+  }
+  
+  .profileContainer {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+  
+  .profilePicture {
+    width: 8rem;
+    height: 8rem;
+    background-color: #4b5563;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 1s ease;
+  }
+  
+  .pulsing {
+    animation: pulse 2s infinite;
+  }
+  
+  .userIcon {
+    width: 4rem;
+    height: 4rem;
+    color: #d1d5db;
+  }
+  
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .controlButton {
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: #374151;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .controlButton:hover {
+    background-color: #4b5563;
+    transform: scale(1.1);
+  }
+  
+  .controlButton:active {
+    transform: scale(0.95);
+  }
+  
+  .controlButtonActive {
+    background-color: #10b981;
+  }
+  
+  .controlButtonActive:hover {
+    background-color: #059669;
+  }
+  
+  .controlButtonMuted {
+    background-color: #ef4444;
+  }
+  
+  .controlButtonMuted:hover {
+    background-color: #dc2626;
+  }
+  
+  .controlIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: white;
+  }
+  
+  .endCallButton {
+    width: 4rem;
+    height: 4rem;
+    background-color: #ef4444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .endCallButton:hover {
+    background-color: #dc2626;
+    transform: scale(1.1);
+    box-shadow: 0 8px 15px rgba(252, 165, 165, 0.5);
+  }
+  
+  .endCallButton:active {
+    background-color: #b91c1c;
+    transform: scale(0.95);
+  }
+  
+  .endCallIcon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: white;
+  }
+  
+  /* Transcription Overlay Styles */
+  .transcriptionOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 1.5rem 1.5rem;
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    max-height: 60%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 99;
+  }
+  
+  .transcriptionOpen {
+    transform: translateY(0);
+  }
+  
+  .transcriptionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #374151;
+  }
+  
+  .transcriptionTitle {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f3f4f6;
+    margin: 0;
+  }
+  
+  .transcriptionClose {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 1.5rem;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease;
+  }
+  
+  .transcriptionClose:hover {
+    background-color: rgba(55, 65, 81, 0.5);
+  }
+  
+  .transcriptionContent {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  
+  .transcriptionMessage {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0;
+  }
+  
+  .transcriptionSpeaker {
+    font-weight: 600;
+    color: #10b981;
+    margin-bottom: 0.25rem;
+  }
+  
+  .transcriptionText {
+    color: #d1d5db;
+  }
+  
+  .bgElement1 {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #34d399;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  
+  .bgElement2 {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    width: 0.25rem;
+    height: 0.25rem;
+    background-color: #60a5fa;
+    border-radius: 50%;
+    animation: ping 1s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    75%, 100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
